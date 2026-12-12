@@ -8,12 +8,15 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [4](#sha256-4) | [An upper bound for binary B₄ codes](Results/4-FourSum.lean) | Due 2026-12-14 09:00:00 |
 | [3](#sha256-3) | [Four-term progressions attain the Chung–Graham gap bounds](Results/3-ProgressionGaps.lean) | Due 2026-12-14 09:00:00 |
 | [2](#sha256-2) | [Squares in odd Collatz orbits](Results/2-Squares.lean) | Due 2026-12-14 09:00:00 |
 | [1](#sha256-1) | [Binary palindromes with palindromic odd Collatz successors](Results/1-PalindromePairs.lean) | Due 2026-12-14 09:00:00 |
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Due 2026-12-14 09:00:00 |
 
 ## SHA-256
+
+<a name="sha256-4"></a>**4**  `829aad1e34769247adbc3dd4f6e4b60c1ba8205dc4716809b5448b303ed3e4ee`
 
 <a name="sha256-3"></a>**3**  `5d7316a842cdc4b4f3dbdbf0914bccd5bc95ea66334403869055bf7529ffe5bc`
 
