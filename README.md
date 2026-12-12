@@ -1,3 +1,7 @@
+[./Results](./Results) contains the initial releases of the statements and the proofs that match the hashes.
+
+[./Improved](./Improved) contains any improved, corrected or minimised versions, including added citations.
+
 ## Results
 
 | No. | Result | Proof (UTC) |
