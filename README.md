@@ -8,10 +8,13 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [2](#sha256-2) | [Squares in odd Collatz orbits](Results/2-Squares.lean) | Due 2026-12-14 09:00:00 |
 | [1](#sha256-1) | [Binary palindromes with palindromic odd Collatz successors](Results/1-PalindromePairs.lean) | Due 2026-12-14 09:00:00 |
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Due 2026-12-14 09:00:00 |
 
 ## SHA-256
+
+<a name="sha256-2"></a>**2**  `118134e05281acc0d4edce051d911fc98509ba793d8b3c63a31306d82ee99205`
 
 <a name="sha256-1"></a>**1**  `6a85d6c99d1fc26d32003c4122fee75b80eb0d07a668c4d6908de0a5ff62f4fd`
 
