@@ -2,7 +2,7 @@
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [0](#sha256-0) | [Binary palindromes in odd Collatz orbits](Results/Palindrome.lean) | Due 2026-12-14 09:00:00 |
+| [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/Palindrome.lean) | Due 2026-12-14 09:00:00 |
 
 ## SHA-256
 
