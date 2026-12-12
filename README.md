@@ -8,6 +8,7 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [9](#sha256-9) | [Changes between neighbouring bits in odd Collatz orbits](Results/9-BitChanges.lean) | Due 2026-12-14 09:00:00 |
 | [8](#sha256-8) | [Exponential sparsity of targets reachable from binary palindromes in odd Collatz orbits](Results/8-PalindromeReach.lean) | Due 2026-12-14 09:00:00 |
 | [7](#sha256-7) | [The largest finite count of binary palindrome starts after 12 odd Collatz steps](Results/7-PalindromeRecord.lean) | Due 2026-12-14 09:00:00 |
 | [6](#sha256-6) | [Upper bounds for binary B₅, B₆, B₇ and B₈ codes](Results/6-BinarySums.lean) | Due 2026-12-14 09:00:00 |
@@ -19,6 +20,8 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Due 2026-12-14 09:00:00 |
 
 ## SHA-256
+
+<a name="sha256-9"></a>**9**  `9bcb9cc7ac8aa9cf3bc0ad35e6f75b0aae381a9a030725d03734e50d72641da0`
 
 <a name="sha256-8"></a>**8**  `a8d0c9934afdafea8220a6662c877705037509cafec5b26c8ccf718965ff82fa`
 
