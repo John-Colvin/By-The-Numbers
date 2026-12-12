@@ -8,6 +8,7 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [11](#sha256-11) | [Bit lengths and return counts for equally spaced binary 1s in odd Collatz orbits](Results/11-SpacedReturns.lean) | Due 2026-12-14 09:00:00 |
 | [10](#sha256-10) | [Equally spaced 1s in binary expansions along odd Collatz orbits](Results/10-EquallySpacedOnes.lean) | Due 2026-12-14 09:00:00 |
 | [9](#sha256-9) | [Changes between neighbouring bits in odd Collatz orbits](Results/9-BitChanges.lean) | Due 2026-12-14 09:00:00 |
 | [8](#sha256-8) | [Exponential sparsity of targets reachable from binary palindromes in odd Collatz orbits](Results/8-PalindromeReach.lean) | Due 2026-12-14 09:00:00 |
@@ -21,6 +22,8 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Due 2026-12-14 09:00:00 |
 
 ## SHA-256
+
+<a name="sha256-11"></a>**11**  `a5f1f3cfabf1923a8393533e7a4748041d56532d8e3a46099efcc032e4fbbe26`
 
 <a name="sha256-10"></a>**10**  `0b7c919012675ee3e3c32bbbabbfca527d7a74625b2b4b4d73e9324a13df8722`
 
