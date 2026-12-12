@@ -1,8 +1,12 @@
 ## Results
 
-| Result | Proof due (UTC) | SHA-256 | Available |
-|---|---|---|---|
-| [Binary palindromes in odd Collatz orbits](Results/Palindrome.lean) | `2026-12-14T09:00:00Z` | `7fa1b2d7e992babca2812a114bc9c495654a576023676c5777d488dcab01a902` | Statement |
+| No. | Result | Proof (UTC) |
+|---:|---|---|
+| [0](#sha256-0) | [Binary palindromes in odd Collatz orbits](Results/Palindrome.lean) | Due 2026-12-14 09:00:00 |
+
+## SHA-256
+
+<a name="sha256-0"></a>**0**  `7fa1b2d7e992babca2812a114bc9c495654a576023676c5777d488dcab01a902`
 
 ## Checking a proof
 ```sh
