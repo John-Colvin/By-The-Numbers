@@ -2,7 +2,7 @@
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/Palindrome.lean) | Due 2026-12-14 09:00:00 |
+| [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Due 2026-12-14 09:00:00 |
 
 ## SHA-256
 
@@ -11,6 +11,6 @@
 ## Checking a proof
 ```sh
 lake exe cache get
-lake lean Results/Name.lean
-sha256sum Results/Name.lean
+lake lean Results/N-Name.lean
+sha256sum Results/N-Name.lean
 ```
