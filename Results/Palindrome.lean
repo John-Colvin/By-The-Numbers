@@ -1,3 +1,7 @@
+-- STATEMENT ONLY · Release 0
+-- See the README for the proof release time and SHA-256.
+-- https://github.com/John-Colvin/By-The-Numbers#results
+
 /-
 If every term of an odd Collatz orbit is a binary palindrome, it goes
 straight to 1, with the sole exception of 3 → 5 → 1.
