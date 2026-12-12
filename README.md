@@ -2,9 +2,12 @@
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [1](#sha256-1) | [Binary palindromes with palindromic odd Collatz successors](Results/1-PalindromePairs.lean) | Due 2026-12-14 09:00:00 |
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Due 2026-12-14 09:00:00 |
 
 ## SHA-256
+
+<a name="sha256-1"></a>**1**  `6a85d6c99d1fc26d32003c4122fee75b80eb0d07a668c4d6908de0a5ff62f4fd`
 
 <a name="sha256-0"></a>**0**  `7fa1b2d7e992babca2812a114bc9c495654a576023676c5777d488dcab01a902`
 
