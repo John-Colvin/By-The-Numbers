@@ -8,6 +8,7 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [15](#sha256-15) | [A p-adic dichotomy for fixed points of affine compositions](Results/15-PadicDichotomy.lean) | Due 2026-12-14 09:00:00 |
 | [14](#sha256-14) | [Poisson collisions in random integer compositions](Results/14-PoissonCollisions.lean) | Due 2026-12-14 09:00:00 |
 | [13](#sha256-13) | [A negative answer to Bundschuh and Väänänen’s Problem 1.4 for every composite d](Results/13-CyclotomicProducts.lean) | Due 2026-12-14 09:00:00 |
 | [12](#sha256-12) | [Thirteen squares with restricted ternary digits](Results/12-ThirteenSquares.lean) | Due 2026-12-14 09:00:00 |
@@ -25,6 +26,8 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Due 2026-12-14 09:00:00 |
 
 ## SHA-256
+
+<a name="sha256-15"></a>**15**  `8c4da62e31bcf29394d1061268408ec22f234b6c56fc5bb7d5e54913953a2a53`
 
 <a name="sha256-14"></a>**14**  `dad76ee44f8dc3bc4791e41cc3bb3aa4a7d7e3697ec4e1d49b160113118086fc`
 
