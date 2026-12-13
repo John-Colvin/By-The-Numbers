@@ -8,6 +8,7 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [13](#sha256-13) | [A negative answer to Bundschuh and Väänänen’s Problem 1.4 for every composite d](Results/13-CyclotomicProducts.lean) | Due 2026-12-14 09:00:00 |
 | [12](#sha256-12) | [Thirteen squares with restricted ternary digits](Results/12-ThirteenSquares.lean) | Due 2026-12-14 09:00:00 |
 | [11](#sha256-11) | [Bit lengths and return counts for equally spaced binary 1s in odd Collatz orbits](Results/11-SpacedReturns.lean) | Due 2026-12-14 09:00:00 |
 | [10](#sha256-10) | [Equally spaced 1s in binary expansions along odd Collatz orbits](Results/10-EquallySpacedOnes.lean) | Due 2026-12-14 09:00:00 |
@@ -23,6 +24,8 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Due 2026-12-14 09:00:00 |
 
 ## SHA-256
+
+<a name="sha256-13"></a>**13**  `2a8f8ebd4f2df915e021c1550c633a6464c33fd219e1c5183efefd64092ea0fe`
 
 <a name="sha256-12"></a>**12**  `b787cf0dd0fda11e9033230f62bcf40fe931af74b9334267af3af696bde7665a`
 
