@@ -9,7 +9,7 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 | No. | Result | Proof (UTC) |
 |---:|---|---|
 | [16](#sha256-16) | [A 3-adic Waring theorem with restricted digits](Results/16-TernaryPowers.lean) | Due 2026-12-14 09:00:00 |
-| [15](#sha256-15) | [A p-adic dichotomy for fixed points of affine compositions](Results/15-PadicDichotomy.lean) | Due 2026-12-14 09:00:00 |
+| [15](#sha256-15) | [A p-adic dichotomy for fixed points of affine compositions](Results/15-PadicDichotomy.lean) | Available |
 | [14](#sha256-14) | [Poisson collisions in random integer compositions](Results/14-PoissonCollisions.lean) | Available |
 | [13](#sha256-13) | [A negative answer to Bundschuh and Väänänen’s Problem 1.4 for every composite d](Results/13-CyclotomicProducts.lean) | Available |
 | [12](#sha256-12) | [Thirteen squares with restricted ternary digits](Results/12-ThirteenSquares.lean) | Available |
