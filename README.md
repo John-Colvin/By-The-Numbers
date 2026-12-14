@@ -17,7 +17,7 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 | [10](#sha256-10) | [Equally spaced 1s in binary expansions along odd Collatz orbits](Results/10-EquallySpacedOnes.lean) | Available |
 | [9](#sha256-9) | [Changes between neighbouring bits in odd Collatz orbits](Results/9-BitChanges.lean) | Due 2026-12-14 09:00:00 |
 | [8](#sha256-8) | [Exponential sparsity of targets reachable from binary palindromes in odd Collatz orbits](Results/8-PalindromeReach.lean) | Due 2026-12-14 09:00:00 |
-| [7](#sha256-7) | [The largest finite count of binary palindrome starts after 12 odd Collatz steps](Results/7-PalindromeRecord.lean) | Due 2026-12-14 09:00:00 |
+| [7](#sha256-7) | [The largest finite count of binary palindrome starts after 12 odd Collatz steps](Results/7-PalindromeRecord.lean) | Available |
 | [6](#sha256-6) | [Upper bounds for binary B₅, B₆, B₇ and B₈ codes](Results/6-BinarySums.lean) | Available |
 | [5](#sha256-5) | [An upper bound for binary B₃ codes](Results/5-ThreeSum.lean) | Available |
 | [4](#sha256-4) | [An upper bound for binary B₄ codes](Results/4-FourSum.lean) | Available |
