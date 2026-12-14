@@ -24,7 +24,7 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 | [3](#sha256-3) | [Four-term progressions attain the Chung–Graham gap bounds](Results/3-ProgressionGaps.lean) | Due 2026-12-14 09:00:00 |
 | [2](#sha256-2) | [Squares in odd Collatz orbits](Results/2-Squares.lean) | Due 2026-12-14 09:00:00 |
 | [1](#sha256-1) | [Binary palindromes with palindromic odd Collatz successors](Results/1-PalindromePairs.lean) | Due 2026-12-14 09:00:00 |
-| [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Due 2026-12-14 09:00:00 |
+| [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
 
