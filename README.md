@@ -15,7 +15,7 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 | [12](#sha256-12) | [Thirteen squares with restricted ternary digits](Results/12-ThirteenSquares.lean) | Available |
 | [11](#sha256-11) | [Bit lengths and return counts for equally spaced binary 1s in odd Collatz orbits](Results/11-SpacedReturns.lean) | Available |
 | [10](#sha256-10) | [Equally spaced 1s in binary expansions along odd Collatz orbits](Results/10-EquallySpacedOnes.lean) | Available |
-| [9](#sha256-9) | [Changes between neighbouring bits in odd Collatz orbits](Results/9-BitChanges.lean) | Due 2026-12-14 09:00:00 |
+| [9](#sha256-9) | [Changes between neighbouring bits in odd Collatz orbits](Results/9-BitChanges.lean) | Available |
 | [8](#sha256-8) | [Exponential sparsity of targets reachable from binary palindromes in odd Collatz orbits](Results/8-PalindromeReach.lean) | Available |
 | [7](#sha256-7) | [The largest finite count of binary palindrome starts after 12 odd Collatz steps](Results/7-PalindromeRecord.lean) | Available |
 | [6](#sha256-6) | [Upper bounds for binary B₅, B₆, B₇ and B₈ codes](Results/6-BinarySums.lean) | Available |
