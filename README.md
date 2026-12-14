@@ -20,7 +20,7 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 | [7](#sha256-7) | [The largest finite count of binary palindrome starts after 12 odd Collatz steps](Results/7-PalindromeRecord.lean) | Due 2026-12-14 09:00:00 |
 | [6](#sha256-6) | [Upper bounds for binary B₅, B₆, B₇ and B₈ codes](Results/6-BinarySums.lean) | Due 2026-12-14 09:00:00 |
 | [5](#sha256-5) | [An upper bound for binary B₃ codes](Results/5-ThreeSum.lean) | Due 2026-12-14 09:00:00 |
-| [4](#sha256-4) | [An upper bound for binary B₄ codes](Results/4-FourSum.lean) | Due 2026-12-14 09:00:00 |
+| [4](#sha256-4) | [An upper bound for binary B₄ codes](Results/4-FourSum.lean) | Available |
 | [3](#sha256-3) | [Four-term progressions attain the Chung–Graham gap bounds](Results/3-ProgressionGaps.lean) | Available |
 | [2](#sha256-2) | [Squares in odd Collatz orbits](Results/2-Squares.lean) | Available |
 | [1](#sha256-1) | [Binary palindromes with palindromic odd Collatz successors](Results/1-PalindromePairs.lean) | Available |
