@@ -13,7 +13,7 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 | [14](#sha256-14) | [Poisson collisions in random integer compositions](Results/14-PoissonCollisions.lean) | Due 2026-12-14 09:00:00 |
 | [13](#sha256-13) | [A negative answer to Bundschuh and Väänänen’s Problem 1.4 for every composite d](Results/13-CyclotomicProducts.lean) | Due 2026-12-14 09:00:00 |
 | [12](#sha256-12) | [Thirteen squares with restricted ternary digits](Results/12-ThirteenSquares.lean) | Due 2026-12-14 09:00:00 |
-| [11](#sha256-11) | [Bit lengths and return counts for equally spaced binary 1s in odd Collatz orbits](Results/11-SpacedReturns.lean) | Due 2026-12-14 09:00:00 |
+| [11](#sha256-11) | [Bit lengths and return counts for equally spaced binary 1s in odd Collatz orbits](Results/11-SpacedReturns.lean) | Available |
 | [10](#sha256-10) | [Equally spaced 1s in binary expansions along odd Collatz orbits](Results/10-EquallySpacedOnes.lean) | Available |
 | [9](#sha256-9) | [Changes between neighbouring bits in odd Collatz orbits](Results/9-BitChanges.lean) | Due 2026-12-14 09:00:00 |
 | [8](#sha256-8) | [Exponential sparsity of targets reachable from binary palindromes in odd Collatz orbits](Results/8-PalindromeReach.lean) | Due 2026-12-14 09:00:00 |
