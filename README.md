@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [19](#sha256-19) | [A change of sign at six in dicyclic groups](Results/19-DicyclicSizes.lean) | Due 2026-12-16 15:39:52 |
 | [18](#sha256-18) | [Simultaneous real and p-adic approximation on self-similar sets](Results/18-WeakApproximation.lean) | Available |
 | [17](#sha256-17) | [Collatz orbits and the Thue–Morse sequence](Results/17-ThueMorse.lean) | Available |
 | [16](#sha256-16) | [A 3-adic Waring theorem with restricted digits](Results/16-TernaryPowers.lean) | Available |
@@ -31,6 +32,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-19"></a>**19**  `9155715b29295f17362ddefa5686afa63eee1f415bbbf7e6d24d24efb66c0c5c`
 
 <a name="sha256-18"></a>**18**  `eaad37d8456e1286bdd1a4c036417dfd8b2981a66a22ea9cfc875ca4af63144c`
 
