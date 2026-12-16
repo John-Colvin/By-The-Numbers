@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [21](#sha256-21) | [Two thresholds for product and quotient sets in dicyclic groups](Results/21-DicyclicPoisson.lean) | Due 2026-12-16 15:42:32 |
 | [20](#sha256-20) | [Product and quotient dominance in dicyclic groups](Results/20-DicyclicAll.lean) | Available |
 | [19](#sha256-19) | [A change of sign at six in dicyclic groups](Results/19-DicyclicSizes.lean) | Available |
 | [18](#sha256-18) | [Simultaneous real and p-adic approximation on self-similar sets](Results/18-WeakApproximation.lean) | Available |
@@ -33,6 +34,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-21"></a>**21**  `7376f307ab18055d7a46726da4e6ba5c2b85d7bbe8e7b8511757397f3a9b4bc0`
 
 <a name="sha256-20"></a>**20**  `8bae151f392caeee11b02201fd0997d068279fb3f72a18afe87d4887767bb9ee`
 
