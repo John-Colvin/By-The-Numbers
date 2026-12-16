@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [24](#sha256-24) | [The normalized product deficit in dicyclic groups](Results/24-DicyclicDelta.lean) | Due 2026-12-16 15:45:01 |
+| [24](#sha256-24) | [The normalized product deficit in dicyclic groups](Results/24-DicyclicDelta.lean) | Available |
 | [23](#sha256-23) | [Exact counts for half-size subsets of dicyclic groups](Results/23-DicyclicBoundary.lean) | Available |
 | [22](#sha256-22) | [Quotient dominance before the dicyclic balance threshold](Results/22-DicyclicBefore.lean) | Available |
 | [21](#sha256-21) | [Two thresholds for product and quotient sets in dicyclic groups](Results/21-DicyclicPoisson.lean) | Available |
