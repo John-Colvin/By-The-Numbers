@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [29](#sha256-29) | [Product dominance at every subset size in generalized dihedral groups](Results/29-DihedralSizes.lean) | Due 2026-12-16 16:05:57 |
+| [29](#sha256-29) | [Product dominance at every subset size in generalized dihedral groups](Results/29-DihedralSizes.lean) | Available |
 | [28](#sha256-28) | [Independent Poisson limits for missing quotients and products in generalized dihedral groups](Results/28-DihedralPoisson.lean) | Available |
 | [27](#sha256-27) | [Simultaneous product omissions in dicyclic groups](Results/27-DicGraphs.lean) | Available |
 | [26](#sha256-26) | [Parity of product and quotient counts in dicyclic groups](Results/26-Dicyclic.lean) | Available |
