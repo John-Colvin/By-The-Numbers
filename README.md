@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [35](#sha256-35) | [More products than quotients in generalized dihedral groups](Results/35-Dihedral.lean) | Due 2026-12-16 16:12:53 |
+| [35](#sha256-35) | [More products than quotients in generalized dihedral groups](Results/35-Dihedral.lean) | Available |
 | [34](#sha256-34) | [The mean quotient threshold in generalized dihedral groups](Results/34-DihedralMean.lean) | Available |
 | [33](#sha256-33) | [Product dominance across the logarithmic threshold in generalized dihedral groups](Results/33-DihedralCritical.lean) | Available |
 | [32](#sha256-32) | [Product wins before the balance threshold in generalized dihedral groups](Results/32-DihedralBefore.lean) | Available |
