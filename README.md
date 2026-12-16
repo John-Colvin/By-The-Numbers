@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [37](#sha256-37) | [Heilbronn triangles in a disk with 87 points](Results/37-Disk87.lean) | Due 2026-12-16 16:26:18 |
 | [36](#sha256-36) | [A positive mean product–quotient gap at the square-root scale](Results/36-IntermediateMean.lean) | Available |
 | [35](#sha256-35) | [More products than quotients in generalized dihedral groups](Results/35-Dihedral.lean) | Available |
 | [34](#sha256-34) | [The mean quotient threshold in generalized dihedral groups](Results/34-DihedralMean.lean) | Available |
@@ -49,6 +50,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-37"></a>**37**  `cadbb10ede0caa957209bc108faba03b82f92404966c4d50d2c2552c70cbea3d`
 
 <a name="sha256-36"></a>**36**  `5b93679ef52dc38c40176425e83790c501564bd19b1ca255ef9c0a509be3645d`
 
