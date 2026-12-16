@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [22](#sha256-22) | [Quotient dominance before the dicyclic balance threshold](Results/22-DicyclicBefore.lean) | Due 2026-12-16 15:42:44 |
 | [21](#sha256-21) | [Two thresholds for product and quotient sets in dicyclic groups](Results/21-DicyclicPoisson.lean) | Available |
 | [20](#sha256-20) | [Product and quotient dominance in dicyclic groups](Results/20-DicyclicAll.lean) | Available |
 | [19](#sha256-19) | [A change of sign at six in dicyclic groups](Results/19-DicyclicSizes.lean) | Available |
@@ -34,6 +35,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-22"></a>**22**  `be5ebe029e8b28bd3ffb6493425309694e6e682326d5e2763e1b8dad513e627f`
 
 <a name="sha256-21"></a>**21**  `7376f307ab18055d7a46726da4e6ba5c2b85d7bbe8e7b8511757397f3a9b4bc0`
 
