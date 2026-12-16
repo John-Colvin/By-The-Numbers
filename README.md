@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [20](#sha256-20) | [Product and quotient dominance in dicyclic groups](Results/20-DicyclicAll.lean) | Due 2026-12-16 15:40:04 |
 | [19](#sha256-19) | [A change of sign at six in dicyclic groups](Results/19-DicyclicSizes.lean) | Available |
 | [18](#sha256-18) | [Simultaneous real and p-adic approximation on self-similar sets](Results/18-WeakApproximation.lean) | Available |
 | [17](#sha256-17) | [Collatz orbits and the Thue–Morse sequence](Results/17-ThueMorse.lean) | Available |
@@ -32,6 +33,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-20"></a>**20**  `8bae151f392caeee11b02201fd0997d068279fb3f72a18afe87d4887767bb9ee`
 
 <a name="sha256-19"></a>**19**  `9155715b29295f17362ddefa5686afa63eee1f415bbbf7e6d24d24efb66c0c5c`
 
