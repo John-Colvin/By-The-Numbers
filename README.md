@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [40](#sha256-40) | [Ranks of the joint Syracuse transition modulo 8 and 9](Results/40-JointRanks.lean) | Due 2026-12-16 17:09:46 |
+| [40](#sha256-40) | [Ranks of the joint Syracuse transition modulo 8 and 9](Results/40-JointRanks.lean) | Available |
 | [39](#sha256-39) | [Uniform covers for shifted lonely runners](Results/39-RunnerBounds.lean) | Available |
 | [38](#sha256-38) | [A 475-speed cover for the shifted lonely runner problem](Results/38-ShiftedRunners.lean) | Available |
 | [37](#sha256-37) | [Heilbronn triangles in a disk with 87 points](Results/37-Disk87.lean) | Available |
