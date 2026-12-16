@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [38](#sha256-38) | [A 475-speed cover for the shifted lonely runner problem](Results/38-ShiftedRunners.lean) | Due 2026-12-16 16:51:57 |
 | [37](#sha256-37) | [Heilbronn triangles in a disk with 87 points](Results/37-Disk87.lean) | Available |
 | [36](#sha256-36) | [A positive mean product–quotient gap at the square-root scale](Results/36-IntermediateMean.lean) | Available |
 | [35](#sha256-35) | [More products than quotients in generalized dihedral groups](Results/35-Dihedral.lean) | Available |
@@ -50,6 +51,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-38"></a>**38**  `cbf75f87f97198b8398cc57eccad0137358d0659e305ca52df05e8f6928650ed`
 
 <a name="sha256-37"></a>**37**  `cadbb10ede0caa957209bc108faba03b82f92404966c4d50d2c2552c70cbea3d`
 
