@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [21](#sha256-21) | [Two thresholds for product and quotient sets in dicyclic groups](Results/21-DicyclicPoisson.lean) | Due 2026-12-16 15:42:32 |
+| [21](#sha256-21) | [Two thresholds for product and quotient sets in dicyclic groups](Results/21-DicyclicPoisson.lean) | Available |
 | [20](#sha256-20) | [Product and quotient dominance in dicyclic groups](Results/20-DicyclicAll.lean) | Available |
 | [19](#sha256-19) | [A change of sign at six in dicyclic groups](Results/19-DicyclicSizes.lean) | Available |
 | [18](#sha256-18) | [Simultaneous real and p-adic approximation on self-similar sets](Results/18-WeakApproximation.lean) | Available |
