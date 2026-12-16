@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [27](#sha256-27) | [Simultaneous product omissions in dicyclic groups](Results/27-DicGraphs.lean) | Due 2026-12-16 15:49:16 |
+| [27](#sha256-27) | [Simultaneous product omissions in dicyclic groups](Results/27-DicGraphs.lean) | Available |
 | [26](#sha256-26) | [Parity of product and quotient counts in dicyclic groups](Results/26-Dicyclic.lean) | Available |
 | [25](#sha256-25) | [Missing products and quotients in dihedral and dicyclic groups](Results/25-DihedralOmissions.lean) | Available |
 | [24](#sha256-24) | [The normalized product deficit in dicyclic groups](Results/24-DicyclicDelta.lean) | Available |
