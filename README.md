@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [25](#sha256-25) | [Missing products and quotients in dihedral and dicyclic groups](Results/25-DihedralOmissions.lean) | Due 2026-12-16 15:46:56 |
+| [25](#sha256-25) | [Missing products and quotients in dihedral and dicyclic groups](Results/25-DihedralOmissions.lean) | Available |
 | [24](#sha256-24) | [The normalized product deficit in dicyclic groups](Results/24-DicyclicDelta.lean) | Available |
 | [23](#sha256-23) | [Exact counts for half-size subsets of dicyclic groups](Results/23-DicyclicBoundary.lean) | Available |
 | [22](#sha256-22) | [Quotient dominance before the dicyclic balance threshold](Results/22-DicyclicBefore.lean) | Available |
