@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [36](#sha256-36) | [A positive mean product–quotient gap at the square-root scale](Results/36-IntermediateMean.lean) | Due 2026-12-16 16:15:21 |
+| [36](#sha256-36) | [A positive mean product–quotient gap at the square-root scale](Results/36-IntermediateMean.lean) | Available |
 | [35](#sha256-35) | [More products than quotients in generalized dihedral groups](Results/35-Dihedral.lean) | Available |
 | [34](#sha256-34) | [The mean quotient threshold in generalized dihedral groups](Results/34-DihedralMean.lean) | Available |
 | [33](#sha256-33) | [Product dominance across the logarithmic threshold in generalized dihedral groups](Results/33-DihedralCritical.lean) | Available |
