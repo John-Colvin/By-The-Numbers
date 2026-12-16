@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [31](#sha256-31) | [The product–quotient gap for sparse subsets of generalized dihedral groups](Results/31-DihedralDelta.lean) | Due 2026-12-16 16:08:16 |
+| [31](#sha256-31) | [The product–quotient gap for sparse subsets of generalized dihedral groups](Results/31-DihedralDelta.lean) | Available |
 | [30](#sha256-30) | [Strict sign probabilities above the balance threshold in generalized dihedral groups](Results/30-DihedralAfter.lean) | Available |
 | [29](#sha256-29) | [Product dominance at every subset size in generalized dihedral groups](Results/29-DihedralSizes.lean) | Available |
 | [28](#sha256-28) | [Independent Poisson limits for missing quotients and products in generalized dihedral groups](Results/28-DihedralPoisson.lean) | Available |
