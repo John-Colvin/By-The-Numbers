@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [28](#sha256-28) | [Independent Poisson limits for missing quotients and products in generalized dihedral groups](Results/28-DihedralPoisson.lean) | Due 2026-12-16 16:03:44 |
 | [27](#sha256-27) | [Simultaneous product omissions in dicyclic groups](Results/27-DicGraphs.lean) | Available |
 | [26](#sha256-26) | [Parity of product and quotient counts in dicyclic groups](Results/26-Dicyclic.lean) | Available |
 | [25](#sha256-25) | [Missing products and quotients in dihedral and dicyclic groups](Results/25-DihedralOmissions.lean) | Available |
@@ -40,6 +41,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-28"></a>**28**  `25bb5dc9b6a9867af7a7630c73815bc1e48f048e86f850c265d98d04d6be7204`
 
 <a name="sha256-27"></a>**27**  `49cff6462e072a13fe69449d28fa573d1f3ce69c431f1ae4dbd489ead06f741d`
 
