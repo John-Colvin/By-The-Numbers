@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [24](#sha256-24) | [The normalized product deficit in dicyclic groups](Results/24-DicyclicDelta.lean) | Due 2026-12-16 15:45:01 |
 | [23](#sha256-23) | [Exact counts for half-size subsets of dicyclic groups](Results/23-DicyclicBoundary.lean) | Available |
 | [22](#sha256-22) | [Quotient dominance before the dicyclic balance threshold](Results/22-DicyclicBefore.lean) | Available |
 | [21](#sha256-21) | [Two thresholds for product and quotient sets in dicyclic groups](Results/21-DicyclicPoisson.lean) | Available |
@@ -36,6 +37,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-24"></a>**24**  `4fd9b4accc70a6b84bcf54b64881c19aa09bbc1fa4c6015ea3f396a45e5d5d6b`
 
 <a name="sha256-23"></a>**23**  `c99138ea84d0012f01b48804771b66f459f23d11a85aa337d02a31db7d8f2718`
 
