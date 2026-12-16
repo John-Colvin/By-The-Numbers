@@ -8,6 +8,7 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [17](#sha256-17) | [Collatz orbits and the Thue–Morse sequence](Results/17-ThueMorse.lean) | Due 2026-12-16 12:38:10 |
 | [16](#sha256-16) | [A 3-adic Waring theorem with restricted digits](Results/16-TernaryPowers.lean) | Available |
 | [15](#sha256-15) | [A p-adic dichotomy for fixed points of affine compositions](Results/15-PadicDichotomy.lean) | Available |
 | [14](#sha256-14) | [Poisson collisions in random integer compositions](Results/14-PoissonCollisions.lean) | Available |
@@ -27,6 +28,8 @@ Human-inspired results in mathematics, with an emphasis on number theory and the
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-17"></a>**17**  `dce2a3cddf5eb979e2159522662c4a8076b43ef7f95062e23b127f355d4d07e9`
 
 <a name="sha256-16"></a>**16**  `5c93e7c6335ecd6ea7d9941ac43ce3de1162175600dc4df97aedba919b563a20`
 
