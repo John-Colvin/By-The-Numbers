@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [32](#sha256-32) | [Product wins before the balance threshold in generalized dihedral groups](Results/32-DihedralBefore.lean) | Due 2026-12-16 16:08:33 |
 | [31](#sha256-31) | [The product–quotient gap for sparse subsets of generalized dihedral groups](Results/31-DihedralDelta.lean) | Available |
 | [30](#sha256-30) | [Strict sign probabilities above the balance threshold in generalized dihedral groups](Results/30-DihedralAfter.lean) | Available |
 | [29](#sha256-29) | [Product dominance at every subset size in generalized dihedral groups](Results/29-DihedralSizes.lean) | Available |
@@ -44,6 +45,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-32"></a>**32**  `8d5f1cc77d0759dc67eda17a5e3f172b988d1d48340da9dbf0ccf78fb513cbea`
 
 <a name="sha256-31"></a>**31**  `c2a01243284343ae07c2532a6739798c6f1a4a52c6602f2a960b7fe1f718c979`
 
