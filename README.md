@@ -1,6 +1,6 @@
 Human-inspired results in mathematics, with an emphasis on number theory and the collatz conjecture in particular.
 
-These are purely lean formalisations of the results. I don't have the time to get the full understanding of the proofs and write up good papers myself, so instead of me generating LLM papers for a generic audience I suggest you point your own LLMs at the lean and have them explain it to you.
+These are purely lean formalisations of the results. I don't have the time to develop a full understanding of the proofs and write up good papers myself, so instead of me generating LLM papers for a generic audience I suggest you point your own LLMs at the lean and have them explain it to you.
 
 [./Results](./Results) contains the initial releases of the statements and the proofs that match the hashes.
 
