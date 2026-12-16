@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [30](#sha256-30) | [Strict sign probabilities above the balance threshold in generalized dihedral groups](Results/30-DihedralAfter.lean) | Due 2026-12-16 16:06:14 |
 | [29](#sha256-29) | [Product dominance at every subset size in generalized dihedral groups](Results/29-DihedralSizes.lean) | Available |
 | [28](#sha256-28) | [Independent Poisson limits for missing quotients and products in generalized dihedral groups](Results/28-DihedralPoisson.lean) | Available |
 | [27](#sha256-27) | [Simultaneous product omissions in dicyclic groups](Results/27-DicGraphs.lean) | Available |
@@ -42,6 +43,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-30"></a>**30**  `29377f4f5b0d008d047cc98b53026d89c1e70f41527e54fe5e9dff2370c1f058`
 
 <a name="sha256-29"></a>**29**  `a64b008846ade376e93de58ecbc8dbe03a4ba42d62adc6fe65233a20f964d3e9`
 
