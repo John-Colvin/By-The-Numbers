@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [26](#sha256-26) | [Parity of product and quotient counts in dicyclic groups](Results/26-Dicyclic.lean) | Due 2026-12-16 15:47:08 |
 | [25](#sha256-25) | [Missing products and quotients in dihedral and dicyclic groups](Results/25-DihedralOmissions.lean) | Available |
 | [24](#sha256-24) | [The normalized product deficit in dicyclic groups](Results/24-DicyclicDelta.lean) | Available |
 | [23](#sha256-23) | [Exact counts for half-size subsets of dicyclic groups](Results/23-DicyclicBoundary.lean) | Available |
@@ -38,6 +39,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-26"></a>**26**  `bf600d19d69d2b2f2b9449ce138d7ef3d4b155d661db35d3642c47bf23b61424`
 
 <a name="sha256-25"></a>**25**  `e8f3a5baaaef0bd1b2013705ab57a297e6c232ca879fa8aee122d538a09f2457`
 
