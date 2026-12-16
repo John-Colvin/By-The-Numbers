@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [40](#sha256-40) | [Ranks of the joint Syracuse transition modulo 8 and 9](Results/40-JointRanks.lean) | Due 2026-12-16 17:09:46 |
 | [39](#sha256-39) | [Uniform covers for shifted lonely runners](Results/39-RunnerBounds.lean) | Available |
 | [38](#sha256-38) | [A 475-speed cover for the shifted lonely runner problem](Results/38-ShiftedRunners.lean) | Available |
 | [37](#sha256-37) | [Heilbronn triangles in a disk with 87 points](Results/37-Disk87.lean) | Available |
@@ -52,6 +53,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-40"></a>**40**  `d79c47797edaee77ccdf83ccbe914f3b7f2298e5ad323f555e3950556e9f8398`
 
 <a name="sha256-39"></a>**39**  `56d6ac6e9104c5e4f9b3b426e2afb59569d5159e8382e96d51ad7e87cb1e2ef5`
 
