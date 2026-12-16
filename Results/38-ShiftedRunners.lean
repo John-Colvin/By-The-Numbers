@@ -1,7 +1,3 @@
--- STATEMENT ONLY · Release 38
--- See the README for the proof release time and SHA-256.
--- https://github.com/John-Colvin/By-The-Numbers#results
-
 /-
 A 475-speed cover for the shifted lonely runner problem
 
@@ -65,4 +61,141 @@ def Claim : Prop :=
   (∀ t : ℝ, ∃ r ∈ runners, ∃ j : ℤ, |position (1/481) t r - j| ≤ 1/481) ∧
   (∀ r ∈ runners, ∀ j : ℤ, 1/481 ≤ |position (1/481) (6/1924) r - j|)
 
+end ShiftedRunners
+
+/-! ## Proofs -/
+
+namespace ShiftedRunners
+set_option autoImplicit false
+
+private def fits (q : ℕ) (k i : ℤ) (r : Runner) : Bool :=
+  let m : ℤ := ↑(4*r.1 / q)
+  decide (m * q = 4 * (r.1 : ℤ) ∧
+    (k*m + r.2.1) % 4 = 0 ∧
+    -24 ≤ m*i + 6*r.2.2 ∧ m*(i+1) + 6*r.2.2 ≤ 24)
+
+private def valid (qs : List ℕ) (rs : List Runner) : Bool :=
+  qs.all fun q => decide (q % 4 = 0) &&
+    [1,3].all fun k => (List.range 12).all fun i =>
+      rs.any (fits q k ((i : ℤ) - 6))
+
+private theorem checked : valid removed replacements = true := by decide +kernel
+
+private theorem mesh {x : ℝ} (h : |x| ≤ 1) :
+    ∃ i : ℕ, i < 12 ∧ (i : ℝ) - 6 ≤ 6*x ∧ 6*x ≤ (i : ℝ) - 6 + 1 := by
+  obtain ⟨hl,hr⟩ := abs_le.mp h
+  by_cases hh : x = 1
+  · exact ⟨11, by decide, by norm_num [hh], by norm_num [hh]⟩
+  let i := ⌊6*x+6⌋₊
+  have hi : (i : ℝ) ≤ 6*x+6 := Nat.floor_le (by linarith)
+  have hu : 6*x+6 < (i : ℝ)+1 := Nat.lt_floor_add_one _
+  have hlt : (i : ℝ) < 12 := by linarith [lt_of_le_of_ne hr hh]
+  exact ⟨i, by exact_mod_cast hlt, by linarith, by linarith⟩
+
+private theorem replace {qs : List ℕ} {rs : List Runner}
+    (h : valid qs rs = true) {q : ℕ} (hq : q ∈ qs)
+    {t d : ℝ} (hd : 0 < d) {k : ℤ} (hk : k % 2 = 1)
+    (ht : |(q : ℝ)*t-k| ≤ d) :
+    ∃ r ∈ rs, ∃ j : ℤ, |position d t r - j| ≤ d := by
+  have hx : |((q : ℝ)*t-k)/d| ≤ 1 := by
+    rw [abs_div, abs_of_pos hd, div_le_iff₀ hd, one_mul]
+    exact ht
+  obtain ⟨i,hi,hl,hu⟩ := mesh hx
+  rw [← mul_div_assoc, le_div_iff₀ hd] at hl
+  rw [← mul_div_assoc, div_le_iff₀ hd] at hu
+  have hk' : k%4 ∈ ([1,3] : List ℤ) := by simp; omega
+  have hq0 := List.all_eq_true.mp h q hq
+  simp only [Bool.and_eq_true] at hq0
+  have hq' := hq0.2
+  have hs := List.all_eq_true.mp (List.all_eq_true.mp hq' _ hk') i (List.mem_range.mpr hi)
+  obtain ⟨r,hr,hf⟩ := List.any_eq_true.mp hs
+  let m : ℤ := ↑(4*r.1 / q)
+  simp only [fits, decide_eq_true_eq] at hf
+  obtain ⟨hqm,hm,h1,h2⟩ := hf
+  have hmod : (k*m+r.2.1)%4 = 0 := by
+    rw [Int.add_emod, Int.mul_emod]
+    rw [Int.add_emod, Int.mul_emod, Int.emod_emod] at hm
+    exact hm
+  obtain ⟨j,hj⟩ := Int.dvd_of_emod_eq_zero hmod
+  refine ⟨r, hr, j, ?_⟩
+  have he : (m : ℝ)*q = 4 * (r.1 : ℝ) := by unfold m; exact_mod_cast hqm
+  have he' : (k : ℝ)*m + r.2.1 = 4 * (j : ℝ) := by exact_mod_cast hj
+  have hml : -24 ≤ (m : ℝ)*((i : ℝ)-6)+6*r.2.2 := by exact_mod_cast h1
+  have hmu : (m : ℝ)*((i : ℝ)-6+1)+6*r.2.2 ≤ 24 := by exact_mod_cast h2
+  have hm0 : 0 ≤ (m : ℝ) := by unfold m; positivity
+  unfold position
+  rw [abs_le]
+  constructor
+  · linarith only [mul_le_mul_of_nonneg_left hl hm0, mul_le_mul_of_nonneg_right hml hd.le,
+      congrArg (fun y : ℝ => y*t) he, he']
+  · linarith only [mul_le_mul_of_nonneg_left hu hm0, mul_le_mul_of_nonneg_right hmu hd.le,
+      congrArg (fun y : ℝ => y*t) he, he']
+
+private theorem nearest (N : ℕ) (hn : 0 < N) (t : ℝ) :
+    ∃ w : ℕ, 0 < w ∧ w ≤ N ∧ ∃ k : ℤ,
+      |((2*w : ℕ) : ℝ)*t-k| ≤ 1/((N : ℝ)+1) ∧ (2*w % 4 = 0 → k%2 = 1) := by
+  classical
+  let P (w : ℕ) := 0 < w ∧ w ≤ N ∧ ∃ k : ℤ, |((2*w : ℕ) : ℝ)*t-k| ≤ 1/((N : ℝ)+1)
+  have ex : ∃ w, P w := by
+    obtain ⟨w,hw,hN,h⟩ := Real.exists_nat_abs_mul_sub_round_le (2*t) hn
+    refine ⟨w,hw,hN,round ((w : ℝ)*(2*t)), ?_⟩
+    push_cast
+    rw [mul_comm (2 : ℝ),mul_assoc]
+    exact h
+  let w := Nat.find ex
+  obtain ⟨hw,hN,k,h⟩ := (show P w from Nat.find_spec ex)
+  refine ⟨w,hw,hN,k,h,?_⟩
+  intro he
+  by_contra hbad
+  have hw' : 2*w = 2*(2*(w/2)) := by omega
+  have hk : k = 2*(k/2) := by omega
+  have hw'' : (((2*w : ℕ) : ℝ)) = 2 * (((2*(w/2) : ℕ) : ℝ)) := by exact_mod_cast hw'
+  have hk' : (k : ℝ) = 2*((k/2 : ℤ) : ℝ) := by exact_mod_cast hk
+  have hh : P (w/2) := by
+    refine ⟨by omega, by omega, k/2, ?_⟩
+    rw [hw'', hk', abs_le] at h
+    rw [abs_le]
+    constructor <;> linarith [show 0 < 1/((N : ℝ)+1) by positivity]
+  exact Nat.find_min ex (show w/2 < w by omega) hh
+
+theorem coverage (t : ℝ) : ∃ r ∈ runners, ∃ j : ℤ, |position (1/481) t r - j| ≤ 1/481 := by
+  obtain ⟨w,hw,hN,k,h,hk⟩ := nearest 480 (by decide) t
+  norm_num at h
+  by_cases he : 2*w ∈ removed
+  · have h4 : (2*w)%4 = 0 := by
+      have hq0 := List.all_eq_true.mp checked (2*w) he
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at hq0
+      exact hq0.1
+    obtain ⟨r,hr,j,hj⟩ := replace (t := t) checked he (by norm_num : (0 : ℝ) < 1/481) (hk h4) (by simpa using h)
+    exact ⟨r,List.mem_append_left _ hr,j,hj⟩
+  · refine ⟨(2*w,0,0),List.mem_append_right _ (List.mem_map.mpr ⟨2*w,?_,rfl⟩),k,?_⟩
+    · exact List.mem_filter.mpr ⟨List.mem_map.mpr ⟨w-1,List.mem_range.mpr (by omega),by omega⟩,
+        by simpa using he⟩
+    · simpa [position] using h
+
+private def residue (r : Runner) : ℤ := 6*r.1 + 481*r.2.1 + r.2.2
+
+private theorem lower (r : Runner) (hr : r ∈ runners) (j : ℤ) :
+    1/481 ≤ |position (1/481) (6/1924) r - j| := by
+  have hc : runners.all (fun u => decide (4 ≤ residue u % 1924 ∧ residue u % 1924 ≤ 1920)) = true :=
+    by decide +kernel
+  have hb := of_decide_eq_true (List.all_eq_true.mp hc r hr)
+  have hd : residue r - 1924*j ≤ -4 ∨ 4 ≤ residue r - 1924*j := by omega
+  unfold residue at hd
+  unfold position
+  rw [le_abs]
+  rcases hd with h|h
+  · right
+    have hh : 6*(r.1 : ℝ) + 481*r.2.1 + r.2.2 - 1924*j ≤ -4 := by exact_mod_cast h
+    linarith
+  · left
+    have hh : (4 : ℝ) ≤ 6*(r.1 : ℝ) + 481*r.2.1 + r.2.2 - 1924*j := by exact_mod_cast h
+    linarith
+
+theorem result : Claim := by
+  refine ⟨by decide +kernel, by decide +kernel, ?_, coverage, lower⟩
+  have hp : runners.all (fun r => decide (0 < r.1)) = true := by decide +kernel
+  simpa [List.all_eq_true] using hp
+
+#print axioms result
 end ShiftedRunners

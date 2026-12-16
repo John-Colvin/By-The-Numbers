@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [38](#sha256-38) | [A 475-speed cover for the shifted lonely runner problem](Results/38-ShiftedRunners.lean) | Due 2026-12-16 16:51:57 |
+| [38](#sha256-38) | [A 475-speed cover for the shifted lonely runner problem](Results/38-ShiftedRunners.lean) | Available |
 | [37](#sha256-37) | [Heilbronn triangles in a disk with 87 points](Results/37-Disk87.lean) | Available |
 | [36](#sha256-36) | [A positive mean product–quotient gap at the square-root scale](Results/36-IntermediateMean.lean) | Available |
 | [35](#sha256-35) | [More products than quotients in generalized dihedral groups](Results/35-Dihedral.lean) | Available |
