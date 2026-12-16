@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [23](#sha256-23) | [Exact counts for half-size subsets of dicyclic groups](Results/23-DicyclicBoundary.lean) | Due 2026-12-16 15:44:48 |
+| [23](#sha256-23) | [Exact counts for half-size subsets of dicyclic groups](Results/23-DicyclicBoundary.lean) | Available |
 | [22](#sha256-22) | [Quotient dominance before the dicyclic balance threshold](Results/22-DicyclicBefore.lean) | Available |
 | [21](#sha256-21) | [Two thresholds for product and quotient sets in dicyclic groups](Results/21-DicyclicPoisson.lean) | Available |
 | [20](#sha256-20) | [Product and quotient dominance in dicyclic groups](Results/20-DicyclicAll.lean) | Available |
