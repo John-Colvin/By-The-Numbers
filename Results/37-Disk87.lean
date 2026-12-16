@@ -1,7 +1,3 @@
--- STATEMENT ONLY · Release 37
--- See the README for the proof release time and SHA-256.
--- https://github.com/John-Colvin/By-The-Numbers#results
-
 /-
 Heilbronn triangles in a disk
 
@@ -132,4 +128,66 @@ def Claim : Prop :=
   det points[20] points[21] points[51] = minimum ∧
   (0.000858818373 : ℝ) * Real.pi * (2 * (scale : ℝ)^2) < minimum
 
+end Disk87
+
+/-! ## Proofs -/
+
+namespace Disk87
+
+private def pairs (a : Point) : List Point → Bool
+  | [] => true
+  | b :: bs => bs.all (fun c => decide (minimum ≤ det a b c)) && pairs a bs
+
+private def triples : List Point → Bool
+  | [] => true
+  | a :: as => pairs a as && triples as
+
+private theorem pairs_ok (a : Point) (l : List Point) (h : pairs a l = true)
+    (j k : ℕ) (hj : j < l.length) (hk : k < l.length) (hjk : j < k) :
+    minimum ≤ det a l[j] l[k] := by
+  induction l generalizing j k with
+  | nil => simp at hj
+  | cons b bs ih =>
+    simp only [pairs, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at h
+    cases k with
+    | zero => omega
+    | succ k =>
+      simp only [List.length_cons] at hj hk
+      cases j with
+      | zero =>
+        simpa using h.1 bs[k] (List.getElem_mem (by omega : k < bs.length))
+      | succ j =>
+        simpa using ih h.2 j k (by omega) (by omega) (by omega)
+
+private theorem triples_ok (l : List Point) (h : triples l = true)
+    (i j k : ℕ) (hi : i < l.length) (hj : j < l.length) (hk : k < l.length)
+    (hij : i < j) (hjk : j < k) : minimum ≤ det l[i] l[j] l[k] := by
+  induction l generalizing i j k with
+  | nil => simp at hi
+  | cons a as ih =>
+    simp only [triples, Bool.and_eq_true] at h
+    simp only [List.length_cons] at hi hj hk
+    cases j with
+    | zero => omega
+    | succ j =>
+      cases k with
+      | zero => omega
+      | succ k =>
+        cases i with
+        | zero => simpa using pairs_ok a as h.1 j k (by omega) (by omega) (by omega)
+        | succ i => simpa using ih h.2 i j k (by omega) (by omega) (by omega) (by omega) (by omega)
+
+private theorem verified : triples points = true := by decide +kernel
+
+theorem result : Claim := by
+  refine ⟨by decide +kernel, by decide +kernel, ?_, ?_, by decide +kernel, ?_⟩
+  · have h : points.all (fun p => decide (p.1^2 + p.2^2 ≤ (scale : ℤ)^2)) = true := by
+      decide +kernel
+    simpa [List.all_eq_true] using h
+  · intro i j k hij hjk
+    exact triples_ok points verified i j k i.isLt j.isLt k.isLt hij hjk
+  · norm_num [scale, minimum]
+    linarith [Real.pi_lt_d20]
+
+#print axioms result
 end Disk87

@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [37](#sha256-37) | [Heilbronn triangles in a disk with 87 points](Results/37-Disk87.lean) | Due 2026-12-16 16:26:18 |
+| [37](#sha256-37) | [Heilbronn triangles in a disk with 87 points](Results/37-Disk87.lean) | Available |
 | [36](#sha256-36) | [A positive mean product–quotient gap at the square-root scale](Results/36-IntermediateMean.lean) | Available |
 | [35](#sha256-35) | [More products than quotients in generalized dihedral groups](Results/35-Dihedral.lean) | Available |
 | [34](#sha256-34) | [The mean quotient threshold in generalized dihedral groups](Results/34-DihedralMean.lean) | Available |
