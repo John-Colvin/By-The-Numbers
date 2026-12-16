@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [36](#sha256-36) | [A positive mean product–quotient gap at the square-root scale](Results/36-IntermediateMean.lean) | Due 2026-12-16 16:15:21 |
 | [35](#sha256-35) | [More products than quotients in generalized dihedral groups](Results/35-Dihedral.lean) | Available |
 | [34](#sha256-34) | [The mean quotient threshold in generalized dihedral groups](Results/34-DihedralMean.lean) | Available |
 | [33](#sha256-33) | [Product dominance across the logarithmic threshold in generalized dihedral groups](Results/33-DihedralCritical.lean) | Available |
@@ -48,6 +49,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-36"></a>**36**  `5b93679ef52dc38c40176425e83790c501564bd19b1ca255ef9c0a509be3645d`
 
 <a name="sha256-35"></a>**35**  `c8204c02387ecb7212485cab7352fc427dbe9cab1a0b4a2a9bfe878b32bbd0db`
 
