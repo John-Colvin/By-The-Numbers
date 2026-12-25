@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [41](#sha256-41) | [Random-cluster bunkbed inequality at q = 2^a + 2^b](Results/41-PottsBunkbed.lean) | Due 2026-12-25 19:24:33 |
 | [40](#sha256-40) | [Ranks of the joint Syracuse transition modulo 8 and 9](Results/40-JointRanks.lean) | Available |
 | [39](#sha256-39) | [Uniform covers for shifted lonely runners](Results/39-RunnerBounds.lean) | Available |
 | [38](#sha256-38) | [A 475-speed cover for the shifted lonely runner problem](Results/38-ShiftedRunners.lean) | Available |
@@ -53,6 +54,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-41"></a>**41**  `b44a456f4578109b6a40cb89ce1e7b4ed53dd1758700ac841955ba470503e898`
 
 <a name="sha256-40"></a>**40**  `d79c47797edaee77ccdf83ccbe914f3b7f2298e5ad323f555e3950556e9f8398`
 
