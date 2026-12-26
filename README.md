@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [42](#sha256-42) | [Large sign determinants and distance from Hadamard cores](Results/42-HadamardCores.lean) | Due 2026-12-26 21:11:33 |
 | [41](#sha256-41) | [Random-cluster bunkbed inequality at q = 2^a + 2^b](Results/41-PottsBunkbed.lean) | Available |
 | [40](#sha256-40) | [Ranks of the joint Syracuse transition modulo 8 and 9](Results/40-JointRanks.lean) | Available |
 | [39](#sha256-39) | [Uniform covers for shifted lonely runners](Results/39-RunnerBounds.lean) | Available |
@@ -54,6 +55,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-42"></a>**42**  `21205eacb85a6346bc7a8042b813b9067f57a8bf8ede955d24cd4b648f4b52ad`
 
 <a name="sha256-41"></a>**41**  `b44a456f4578109b6a40cb89ce1e7b4ed53dd1758700ac841955ba470503e898`
 
