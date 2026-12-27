@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [43](#sha256-43) | [Gaussian limits for empirical entropy in weak compositions](Results/43-CompositionEntropy.lean) | Due 2026-12-27 22:59:17 |
 | [42](#sha256-42) | [Large sign determinants and distance from Hadamard cores](Results/42-HadamardCores.lean) | Available |
 | [41](#sha256-41) | [Random-cluster bunkbed inequality at q = 2^a + 2^b](Results/41-PottsBunkbed.lean) | Available |
 | [40](#sha256-40) | [Ranks of the joint Syracuse transition modulo 8 and 9](Results/40-JointRanks.lean) | Available |
@@ -55,6 +56,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-43"></a>**43**  `fce7d1752fef45d1cd7963920972b6c7ec758536e85a9d5ca449970fe1cd74b2`
 
 <a name="sha256-42"></a>**42**  `21205eacb85a6346bc7a8042b813b9067f57a8bf8ede955d24cd4b648f4b52ad`
 
