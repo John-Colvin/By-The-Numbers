@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [44](#sha256-44) | [Affine symmetries of sum-dominant sets in prime fields](Results/44-AffineSymmetry.lean) | Due 2026-12-28 22:11:46 |
 | [43](#sha256-43) | [Gaussian limits for empirical entropy in weak compositions](Results/43-CompositionEntropy.lean) | Available |
 | [42](#sha256-42) | [Large sign determinants and distance from Hadamard cores](Results/42-HadamardCores.lean) | Available |
 | [41](#sha256-41) | [Random-cluster bunkbed inequality at q = 2^a + 2^b](Results/41-PottsBunkbed.lean) | Available |
@@ -56,6 +57,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-44"></a>**44**  `c91d6d5ef2d360f337349534247dc86152edcaf24461f0e1297b9890f1c7aac8`
 
 <a name="sha256-43"></a>**43**  `fce7d1752fef45d1cd7963920972b6c7ec758536e85a9d5ca449970fe1cd74b2`
 
