@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [44](#sha256-44) | [Affine symmetries of sum-dominant sets in prime fields](Results/44-AffineSymmetry.lean) | Due 2026-12-28 22:11:46 |
+| [44](#sha256-44) | [Affine symmetries of sum-dominant sets in prime fields](Results/44-AffineSymmetry.lean) | Available |
 | [43](#sha256-43) | [Gaussian limits for empirical entropy in weak compositions](Results/43-CompositionEntropy.lean) | Available |
 | [42](#sha256-42) | [Large sign determinants and distance from Hadamard cores](Results/42-HadamardCores.lean) | Available |
 | [41](#sha256-41) | [Random-cluster bunkbed inequality at q = 2^a + 2^b](Results/41-PottsBunkbed.lean) | Available |
