@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [45](#sha256-45) | [First return times through 120 for reversible Rule 115](Results/45-RulePeriods.lean) | Due 2026-12-29 22:48:38 |
+| [45](#sha256-45) | [First return times through 120 for reversible Rule 115](Results/45-RulePeriods.lean) | Available |
 | [44](#sha256-44) | [Affine symmetries of sum-dominant sets in prime fields](Results/44-AffineSymmetry.lean) | Available |
 | [43](#sha256-43) | [Gaussian limits for empirical entropy in weak compositions](Results/43-CompositionEntropy.lean) | Available |
 | [42](#sha256-42) | [Large sign determinants and distance from Hadamard cores](Results/42-HadamardCores.lean) | Available |
