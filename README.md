@@ -10,6 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
+| [46](#sha256-46) | [Exact mixing time, rank and characteristic polynomial of the joint Syracuse transition](Results/46-SyracuseTransition.lean) | Due 2026-12-30 22:27:45 |
 | [45](#sha256-45) | [First return times through 120 for reversible Rule 115](Results/45-RulePeriods.lean) | Available |
 | [44](#sha256-44) | [Affine symmetries of sum-dominant sets in prime fields](Results/44-AffineSymmetry.lean) | Available |
 | [43](#sha256-43) | [Gaussian limits for empirical entropy in weak compositions](Results/43-CompositionEntropy.lean) | Available |
@@ -58,6 +59,8 @@ These are purely lean formalisations of the results. I don't have the time to de
 | [0](#sha256-0) | [Odd Collatz orbits consisting entirely of binary palindromes](Results/0-Palindrome.lean) | Available |
 
 ## SHA-256
+
+<a name="sha256-46"></a>**46**  `d3ef123c13c691b31717229d6ed1fedf820cd050b46afd9f596059392703628b`
 
 <a name="sha256-45"></a>**45**  `a9a31593bb600690955d311a5f9790b6e088701c16e7d532f390a07ecbb1300a`
 
