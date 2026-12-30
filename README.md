@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [46](#sha256-46) | [Exact mixing time, rank and characteristic polynomial of the joint Syracuse transition](Results/46-SyracuseTransition.lean) | Due 2026-12-30 22:27:45 |
+| [46](#sha256-46) | [Exact mixing time, rank and characteristic polynomial of the joint Syracuse transition](Results/46-SyracuseTransition.lean) | Available |
 | [45](#sha256-45) | [First return times through 120 for reversible Rule 115](Results/45-RulePeriods.lean) | Available |
 | [44](#sha256-44) | [Affine symmetries of sum-dominant sets in prime fields](Results/44-AffineSymmetry.lean) | Available |
 | [43](#sha256-43) | [Gaussian limits for empirical entropy in weak compositions](Results/43-CompositionEntropy.lean) | Available |
