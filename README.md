@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [47](#sha256-47) | [The second-largest weight of a binary Steinhaus triangle](Results/47-Steinhaus.lean) | Due 2026-12-31 17:43:02 |
+| [47](#sha256-47) | [The second-largest weight of a binary Steinhaus triangle](Results/47-Steinhaus.lean) | Available |
 | [46](#sha256-46) | [Exact mixing time, rank and characteristic polynomial of the joint Syracuse transition](Results/46-SyracuseTransition.lean) | Available |
 | [45](#sha256-45) | [First return times through 120 for reversible Rule 115](Results/45-RulePeriods.lean) | Available |
 | [44](#sha256-44) | [Affine symmetries of sum-dominant sets in prime fields](Results/44-AffineSymmetry.lean) | Available |

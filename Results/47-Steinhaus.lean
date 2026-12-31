@@ -1,7 +1,3 @@
--- STATEMENT ONLY · Release 47
--- See the README for the proof release time and SHA-256.
--- https://github.com/John-Colvin/By-The-Numbers#results
-
 /-
 Day 7 of Mathsmass 🎄
 
@@ -138,4 +134,662 @@ def NewYear : Prop :=
   (∀ x ∈ B, x.length = 2027 ∧ weight x = 1369577) ∧
   (∀ x : Word, x.length = 2027 → x ∉ A → x ∉ B → weight x < 1369577)
 
+end Steinhaus
+
+/-! ## Proofs -/
+
+namespace Steinhaus
+
+-- Invert one row of adjacent differences given its first bit.
+def up (a : Bool) : Word → Word
+  | [] => [a]
+  | b :: w => a :: up (a ^^ b) w
+
+theorem up_len (a : Bool) (w : Word) : (up a w).length = w.length+1 := by
+  induction w generalizing a with
+  | nil => rfl
+  | cons b w ih => simp [up, ih]
+
+theorem diff_up (a : Bool) (w : Word) : diff (up a w) = w := by
+  induction w generalizing a with
+  | nil => rfl
+  | cons b w ih =>
+    have aux (c : Bool) (v : Word) : diff (a :: up c v) = (a ^^ c) :: diff (up c v) := by
+      cases v <;> rfl
+    rw [up, aux, ih]; simp
+
+theorem up_diff (a : Bool) (w : Word) : up a (diff (a::w)) = a::w := by
+  induction w generalizing a with
+  | nil => rfl
+  | cons b w ih => simp [diff,up,ih]
+
+def build : Word → Word → Word
+  | [], w => w
+  | a::s, w => up a (build s w)
+
+def fee : Word → Word → Nat
+  | [], _ => 0
+  | a::s, w => ones (build (a::s) w) + fee s w
+
+theorem build_spec (s w : Word) :
+    (build s w).length = w.length + s.length ∧
+    weight (build s w) = fee s w + weight w := by
+  induction s with
+  | nil => simp [build,fee]
+  | cons a s ih =>
+    have e (v : Word) : weight (up a v) = ones (up a v) + weight v := by
+      rw [weight,up_len,total,diff_up]; rfl
+    simp only [fee,build,up_len,e,ih.1,ih.2,List.length_cons,Nat.add_assoc]
+    exact ⟨trivial,trivial⟩
+
+theorem split_word (r : Nat) (w : Word) (h : r ≤ w.length) :
+    ∃ s u : Word, s.length = r ∧ w = build s u := by
+  induction r generalizing w with
+  | zero => exact ⟨[],w,rfl,rfl⟩
+  | succ r ih =>
+    cases w with
+    | nil => simp at h
+    | cons a v =>
+      have e := up_len a (diff (a::v))
+      rw [up_diff] at e
+      obtain ⟨s,u,l,hu⟩ := ih (diff (a::v)) (by omega)
+      exact ⟨a::s,u,by simp [l],by rw [build,←hu,up_diff]⟩
+
+abbrev State := Fin 64
+
+def col (s : State) : Word :=
+  [s.val.testBit 0,s.val.testBit 1,s.val.testBit 2,s.val.testBit 3,s.val.testBit 4,s.val.testBit 5]
+
+def step (s : State) (a : Bool) : State :=
+  ⟨(s.val ^^^ (s.val / 2 + a.toNat * 32)) % 64, Nat.mod_lt _ (by decide)⟩
+
+def pop (s : State) := ones (col s)
+def fstBit (s : State) := s.val.testBit 0
+
+theorem col_step : ∀ (s : State) (a : Bool),
+    col (step s a) = diff (col s ++ [a]) := by decide +kernel
+
+theorem cons_spec (s : State) (a : Bool) (w : Word) :
+    build (col s) (a::w) = fstBit s :: build (col (step s a)) w ∧
+    fee (col s) (a::w) = pop s + fee (col (step s a)) w := by
+  rw [col_step]
+  constructor
+  · rfl
+  · simp only [pop,col,fee,build,up,ones,List.cons_append,List.nil_append,diff]
+    omega
+
+def encode : Word → Nat
+  | [] => 0
+  | a::s => a.toNat + 2*encode s
+
+theorem enc : ∀ a b c d e f : Bool,
+    col ⟨encode [a,b,c,d,e,f] % 64, Nat.mod_lt _ (by decide)⟩ = [a,b,c,d,e,f] := by
+  decide +kernel
+
+theorem invert (x : Word) (hx : 6 ≤ x.length) : ∃ (s : State) (u : Word), x = build (col s) u := by
+  obtain ⟨s,u,hs,rfl⟩ := split_word 6 x hx
+  match s,hs with
+  | [a,b,c,d,e,f],_ => exact ⟨_,u,congrArg (fun v => build v u) (enc a b c d e f).symm⟩
+
+-- One transition adds a complete column to the six-row strip.
+def cost (s : State) : Word → Nat
+  | [] => fee (col s) []
+  | a::w => pop s + cost (step s a) w
+
+theorem cost_eq (s : State) (w : Word) : fee (col s) w = cost s w := by
+  induction w generalizing s with
+  | nil => rfl
+  | cons a w ih => rw [(cons_spec s a w).2,ih,cost]
+
+theorem cost_build (s : State) (w : Word) :
+    weight (build (col s) w) = cost s w + weight w := by
+  rw [(build_spec _ _).2, cost_eq]
+
+-- Potential for suffixes of length at least two.
+def cap (s : State) : Nat :=
+  ([1,7,8,8,8,10,10,11,8,12,10,11,8,11,11,10,
+    8,10,12,11,10,8,12,11,9,11,12,14,11,11,11,9,
+    5,9,9,11,12,12,11,11,9,12,8,12,11,14,12,12,
+    8,11,11,10,11,12,14,12,11,12,12,12,10,12,11,7] : List Nat)[s.val]!
+
+def pureRow (s : State) : Nat → Word
+  | 0 => []
+  | n+1 => fstBit s :: pureRow (step s (fstBit s)) n
+
+def special (s : State) : Prop := s = 45 ∨ s = 27 ∨ s = 54
+instance (s : State) : Decidable (special s) := by unfold special; infer_instance
+
+set_option maxHeartbeats 4000000 in
+theorem short_check : ∀ (s : State) (a b : Bool),
+    cost s [a,b] ≤ 8 + cap s ∧
+    (20 < cost s [a,b] → special s ∧ [a,b] = pureRow s 2) := by decide +kernel
+
+theorem next_check : ∀ (s : State) (a : Bool),
+    pop s + cap (step s a) ≤ 4 + cap s ∧
+    (16 < pop s + cap (step s a) → special s ∧ a = fstBit s ∧ pop s = 4) := by
+  decide +kernel
+
+theorem strip (s : State) (w : Word) (hw : 2 ≤ w.length) :
+    cost s w ≤ 4*w.length + cap s ∧
+    (4*w.length + 12 < cost s w → special s ∧ w = pureRow s w.length) := by
+  induction w generalizing s with
+  | nil => simp at hw
+  | cons a w ih =>
+    by_cases l : 2 ≤ w.length
+    · obtain ⟨h,t⟩ := ih (step s a) l
+      obtain ⟨u,v⟩ := next_check s a
+      rw [cost,List.length_cons]
+      refine ⟨by omega,fun H => ?_⟩
+      obtain ⟨hs,rfl,h4⟩ := v (by omega)
+      exact ⟨hs,congrArg (List.cons _) (t (by omega)).2⟩
+    · have hw' : w.length = 1 := by simp only [List.length_cons] at hw; omega
+      obtain ⟨b,rfl⟩ := List.length_eq_one_iff.mp hw'
+      exact short_check s a b
+
+theorem pure_pattern (b k : Nat) (hb : b = 5 ∨ b = 6) :
+    pureRow 45 (size b k) = pattern b k 0 ∧
+    pureRow 27 (size b k) = pattern b k 1 ∧
+    pureRow 54 (size b k) = pattern b k 2 := by
+  induction k with
+  | zero => rcases hb with rfl|rfl <;> exact ⟨rfl,rfl,rfl⟩
+  | succ k ih =>
+    rw [show size b (k+1) = size b k + 3 by unfold size; omega]
+    exact ⟨congrArg (fun w => true :: true :: false :: w) ih.1,
+      congrArg (fun w => true :: false :: true :: w) ih.2.1,
+      congrArg (fun w => false :: true :: true :: w) ih.2.2⟩
+
+def ids (b : Nat) := winners ++ seconds b
+def bonus (b k i : Nat) := if i < 3 then size b k / 3 else 0
+
+-- First six entries along the left edge of a listed triangle.
+def border (j : Nat) : State :=
+  let s : Nat := match j % 3 with
+    | 0 => 45
+    | 1 => 27
+    | _ => 54
+  ⟨(match j / 3 with
+    | 1 => s ^^^ 1
+    | 2 => s ^^^ 63
+    | _ => s) % 64, Nat.mod_lt _ (by decide)⟩
+
+def lower (j : Nat) := if j / 3 == 1 then j % 3 else j
+def allowed (b i : Nat) (s : State) : Bool :=
+  (ids b).any fun j => lower j == i && border j == s
+
+def walk (s : State) : Word → State
+  | [] => s
+  | a::w => walk (step s a) w
+def pay (s : State) : Word → Nat
+  | [] => 0
+  | a::w => pop s + pay (step s a) w
+def emit (s : State) : Word → Word
+  | [] => []
+  | a::w => fstBit s :: emit (step s a) w
+
+theorem walk_spec (s : State) (v u : Word) :
+    build (col s) (v ++ u) = emit s v ++ build (col (walk s v)) u ∧
+    cost s (v ++ u) = pay s v + cost (walk s v) u := by
+  induction v generalizing s with
+  | nil => simp [walk,pay,emit]
+  | cons a v ih =>
+    rw [List.cons_append,(cons_spec _ _ _).1,cost,(ih _).1,(ih _).2,walk,emit,pay,
+      List.cons_append,Nat.add_assoc]
+    exact ⟨rfl,rfl⟩
+
+def lap (i : Nat) := repeat3 (block i) 8 []
+def after (s : State) (i : Nat) := step s (start i)
+theorem after_def (s : State) (i : Nat) : after s i = step s (start i) := rfl
+
+theorem everyNat {p : Nat → Bool} {l : List Nat} (h : l.all p = true)
+    {i : Nat} (hi : i ∈ l) : p i = true := List.all_eq_true.mp h i hi
+
+-- For an unlisted reconstruction, verify strict loss at k = 2,...,9.
+-- Inserting eight more triples must return to the same state. The
+-- strip budget then grows by 96, of which a maximum below uses 8.
+def valid (b i : Nat) (s : State) : Bool :=
+  allowed b i s || (
+    (walk (after s i) (lap i) == after s i) &&
+    (decide (pay (after s i) (lap i) + (if i < 3 then 8 else 0) ≤ 96)) &&
+    ((List.range 8).all fun k =>
+      decide (cost s (pattern b (k+2) i) + bonus b (k+2) i < 4*size b (k+2)+12)))
+
+-- For a listed reconstruction a single triple suffices. Check both
+-- the emitted bits and the exact increment in weight.
+def lowerTest (b j : Nat) : Bool :=
+  let i := lower j
+  let s := border j
+  let z := after s i
+  (ids b).contains i &&
+    (walk z (block i) == z) && (emit z (block i) == block j) &&
+    (fstBit s == start j) &&
+    (build (col z) (ending b i) == repeat3 (block j) 2 (ending b j)) &&
+    (pay z (block i) + (if i < 3 then 1 else 0) == 12 + (if j < 3 then 1 else 0)) &&
+    (cost s (pattern b 0 i) + bonus b 0 i == 4*b + 12 + bonus b 2 j)
+
+theorem check_lower : ∀ b ∈ [5,6], (ids b).all (lowerTest b) = true := by
+  simp only [List.mem_cons,List.not_mem_nil,or_false]
+  intro b hb
+  rcases hb with rfl|rfl <;> decide +kernel
+
+theorem lowerSpec {b j : Nat} (hb : b = 5 ∨ b = 6) (hj : j ∈ ids b) (k : Nat) :
+    lower j ∈ ids b ∧
+    build (col (border j)) (pattern b k (lower j)) = pattern b (k+2) j ∧
+    cost (border j) (pattern b k (lower j)) + bonus b k (lower j) =
+      4 * size b k + 12 + bonus b (k+2) j := by
+  have h := everyNat (check_lower b (by simpa using hb)) hj
+  simp only [lowerTest,Bool.and_eq_true,beq_iff_eq,List.contains_iff_mem] at h
+  obtain ⟨⟨⟨⟨⟨⟨hi,hw⟩,he⟩,hf⟩,hg⟩,hp⟩,hc⟩ := h
+  refine ⟨hi,?_,?_⟩
+  · simp only [pattern,(cons_spec _ _ _).1,hf,←after_def]
+    congr 1
+    induction k with
+    | zero => exact hg
+    | succ k ih =>
+      rw [repeat3,(walk_spec _ _ _).1,hw,he,ih]
+      rfl
+  · induction k with
+    | zero => exact hc
+    | succ k ih =>
+      simp only [pattern,cost,←after_def] at ih ⊢
+      rw [repeat3,(walk_spec _ _ _).2,hw]
+      unfold bonus size at *
+      split_ifs at * <;> omega
+
+def loopCheck (b i : Nat) := decide (∀ s : State, valid b i s = true)
+
+theorem tiles8 (i k : Nat) (u : Word) :
+    repeat3 (block i) (k+8) u = lap i ++ repeat3 (block i) k u := by
+  simp [lap,repeat3]
+
+theorem inferior {b i : Nat} {s : State} (h : valid b i s = true)
+    (bad : allowed b i s = false) (k : Nat) (hk : 2 ≤ k) :
+    cost s (pattern b k i) + bonus b k i < 4*size b k+12 := by
+  simp only [valid,bad,Bool.false_or,Bool.and_eq_true,beq_iff_eq,decide_eq_true_eq] at h
+  obtain ⟨⟨hw,hp⟩,hb⟩ := h
+  induction k using Nat.strongRecOn with
+  | ind k ih =>
+    by_cases small : k < 10
+    · have t := everyNat hb (i := k-2) (List.mem_range.mpr (by omega))
+      rw [decide_eq_true_eq,Nat.sub_add_cancel hk] at t
+      exact t
+    · obtain ⟨l,rfl⟩ : ∃ l, k = l+8 := ⟨k-8,by omega⟩
+      have z := ih l (by omega) (by omega)
+      simp only [pattern,cost,←after_def] at z ⊢
+      rw [tiles8,(walk_spec _ _ _).2,hw]
+      unfold bonus size at *
+      split_ifs at * <;> omega
+
+def val (b k i : Nat) := second (size b k) + bonus b k i
+
+theorem inc (b k : Nat) : second (size b (k+2)) = second (size b k) + 4*size b k + 12 := by
+  rw [show size b (k+2) = size b k+6 by unfold size; omega]
+  unfold second
+  rw [Nat.add_mul,Nat.mul_add,Nat.mul_add,Nat.mul_comm (size b k) 6]
+  omega
+
+def Listed (b k : Nat) (x : Word) (w : Nat) : Prop :=
+  ∃ i ∈ ids b, x = pattern b k i ∧ w = val b k i
+
+def Sound (b k : Nat) : Prop :=
+  ∀ x : Word, x.length = size b k → second (size b k) ≤ weight x → Listed b k x (weight x)
+
+def Complete (b k : Nat) : Prop :=
+  ∀ i ∈ ids b, weight (pattern b k i) = val b k i
+
+def Loops : Prop := ∀ b i : Nat, (b = 5 ∨ b = 6) → i ∈ ids b → loopCheck b i = true
+
+theorem tail_bound {b k : Nat} (hb : b = 5 ∨ b = 6) (allk : Complete b k)
+    (s : State) (u : Word) (hu : u.length = size b k)
+    (hxw : second (size b k) + 4*size b k + 12 ≤ cost s u + weight u) :
+    second (size b k) ≤ weight u := by
+  by_contra h
+  obtain ⟨hs,he⟩ := (strip s u (by unfold size at hu; omega)).2 (by omega)
+  rw [hu] at he
+  -- The only way to exceed the strip budget is a pure phase.
+  have hp := pure_pattern b k hb
+  have low (i : Nat) (hi : i ∈ winners) (e : u = pattern b k i) : False := by
+    rw [e,allk i (List.mem_append_left _ hi),val] at h
+    omega
+  rcases hs with rfl|rfl|rfl
+  · exact low 0 (by decide) (he.trans hp.1)
+  · exact low 1 (by decide) (he.trans hp.2.1)
+  · exact low 2 (by decide) (he.trans hp.2.2)
+
+theorem mainStep (loops : Loops) {b k : Nat} (hb : b = 5 ∨ b = 6) (hk : 2 ≤ k)
+    (ih : Sound b k) (allk : Complete b k) : Sound b (k+2) := by
+  intro x hx hxw
+  obtain ⟨s,u,rfl⟩ := invert x (by unfold size at hx; omega)
+  have hu : u.length = size b k := by
+    rw [(build_spec _ _).1,show (col s).length = 6 from rfl] at hx
+    unfold size at *; omega
+  rw [cost_build,inc] at hxw
+  have hu' := tail_bound hb allk s u hu hxw
+  obtain ⟨i,hi,rfl,hiw⟩ := ih u hu hu'
+  have ha : allowed b i s = true := by
+    cases h : allowed b i s with
+    | true => rfl
+    | false =>
+      have hloop := loops b i hb hi
+      unfold loopCheck at hloop
+      rw [decide_eq_true_eq] at hloop
+      have lt := inferior (hloop s) h k hk
+      unfold val at hiw
+      omega
+  obtain ⟨j,hj,hij⟩ := List.any_eq_true.mp ha
+  simp only [Bool.and_eq_true,beq_iff_eq] at hij
+  obtain ⟨rfl,rfl⟩ := hij
+  obtain ⟨_,hx',hc⟩ := lowerSpec hb hj k
+  refine ⟨j,hj,hx',?_⟩
+  rw [cost_build,hiw,val,val,inc]
+  omega
+
+theorem initial_values : ∀ b ∈ [5,6], ∀ k ∈ [0,1],
+    (ids b).all (fun i => weight (pattern b k i) == val b k i) = true := by
+  intro b hb k hk
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hb hk
+  rcases hb with rfl|rfl <;> rcases hk with rfl|rfl <;> decide +kernel
+
+theorem attain {b : Nat} (hb : b = 5 ∨ b = 6) (k : Nat) : Complete b k := by
+  induction k using Nat.strongRecOn with
+  | ind k ih =>
+    intro j hj
+    by_cases h : k < 2
+    · exact beq_iff_eq.mp (everyNat (initial_values b (by simpa using hb) k (by
+        simp; omega)) hj)
+    obtain ⟨l,rfl⟩ : ∃ l, k = l+2 := ⟨k-2,by omega⟩
+    obtain ⟨hi,hx,hc⟩ := lowerSpec hb hj l
+    rw [←hx,cost_build,ih l (by omega) _ hi,val,val,inc]
+    omega
+
+def words : Nat → List Word
+  | 0 => [[]]
+  | n+1 => ((words n).map (false :: ·)) ++ ((words n).map (true :: ·))
+
+theorem all_words (w : Word) : w ∈ words w.length := by
+  induction w with
+  | nil => simp [words]
+  | cons a w ih => cases a <;> simp [words,ih]
+
+def baseCell (b k : Nat) (u : Word) (s : State) : Bool :=
+  let w := cost s u + weight u
+  decide (w < second (size b (k+2))) ||
+    (ids b).any fun j => w == val b (k+2) j && build (col s) u == pattern b (k+2) j
+
+def baseRow (b k : Nat) (u : Word) : Bool :=
+  decide (weight u < second (size b k)) || decide (∀ s : State, baseCell b k u s = true)
+
+def baseCheck (b k : Nat) := (words (size b k)).all (baseRow b k)
+
+def Bases : Prop := ∀ b k : Nat, (b = 5 ∨ b = 6) → k < 2 → baseCheck b k = true
+
+theorem baseStep (bases : Bases) {b k : Nat} (hb : b = 5 ∨ b = 6) (hk : k < 2) :
+    Sound b (k+2) := by
+  intro x hx hw
+  obtain ⟨s,u,rfl⟩ := invert x (by unfold size at hx; omega)
+  have hu : u.length = size b k := by
+    rw [(build_spec _ _).1,show (col s).length = 6 from rfl] at hx
+    unfold size at *; omega
+  rw [cost_build] at hw ⊢
+  have hrow := List.all_eq_true.mp (bases b k hb hk) u (hu ▸ all_words u : u ∈ words (size b k))
+  simp only [baseRow,Bool.or_eq_true,decide_eq_true_eq] at hrow
+  have hc : baseCell b k u s = true := by
+    rcases hrow with low|ok
+    · rw [inc] at hw
+      exact (Nat.not_lt_of_ge (tail_bound hb (attain hb k) s u hu hw) low).elim
+    · exact ok s
+  simp only [baseCell,Bool.or_eq_true,decide_eq_true_eq,List.any_eq_true,Bool.and_eq_true,
+    beq_iff_eq] at hc
+  obtain ⟨j,hj,hw',hx'⟩ := hc.resolve_left (by omega)
+  exact ⟨j,hj,hx',hw'⟩
+
+theorem classify (loops : Loops) (bases : Bases) {b : Nat} (hb : b = 5 ∨ b = 6)
+    (k : Nat) (hk : 2 ≤ k) : Sound b k := by
+  induction k using Nat.strongRecOn with
+  | ind k ih =>
+    obtain ⟨l,rfl⟩ : ∃ l, k = l+2 := ⟨k-2,by omega⟩
+    by_cases h : l < 2
+    · exact baseStep bases hb h
+    · exact mainStep loops hb (by omega) (ih l (by omega) (by omega)) (attain hb l)
+
+-- Four initial bits and the final bit distinguish all the listed words.
+def key (w : Word) := (w.take 4, w.getLastD false)
+
+theorem key_step (b i k : Nat) :
+    key (pattern b (k+2) i) = key (pattern b 2 i) := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [←ih]
+    have aux (a x y z : Bool) (w : Word) :
+        key (a::x::y::z::x::y::z::w) = key (a::x::y::z::w) := by
+      simp [key,List.getLastD]
+    have t : (block i).length = 3 := by
+      simp only [block,tile,cycle]
+      split <;> split <;> rfl
+    obtain ⟨x,y,z,he⟩ : ∃ x y z, block i = [x,y,z] := by
+      revert t
+      generalize block i = v
+      intro t
+      match v,t with
+      | [x,y,z],_ => exact ⟨x,y,z,rfl⟩
+    rw [pattern,pattern,repeat3,repeat3,he]
+    exact aux _ _ _ _ _
+
+theorem unique_keys {b : Nat} (hb : b = 5 ∨ b = 6) (k : Nat) (hk : 2 ≤ k) :
+    ((ids b).map (pattern b k)).Nodup := by
+  obtain ⟨l,rfl⟩ : ∃ l, k = l+2 := ⟨k-2,by omega⟩
+  apply List.Nodup.of_map (f := key)
+  rw [List.map_map,show key ∘ pattern b (l+2) = key ∘ pattern b 2 from funext fun i => key_step b i l]
+  rcases hb with rfl|rfl <;> decide +kernel
+
+theorem length_pattern {b i : Nat} (hb : b = 5 ∨ b = 6) (hi : i ∈ ids b) (k : Nat) :
+    (pattern b k i).length = size b k := by
+  have he : (ids b).all (fun j => ((ending b j).length+1 == b) && ((block j).length == 3)) = true := by
+    rcases hb with rfl|rfl <;> decide +kernel
+  have h := everyNat he hi
+  simp only [Bool.and_eq_true,beq_iff_eq] at h
+  simp only [pattern,List.length_cons,size]
+  induction k with
+  | zero => exact h.1
+  | succ k ih =>
+    rw [repeat3,List.length_append,h.2]
+    omega
+
+theorem max_formula {b : Nat} (hb : b = 5 ∨ b = 6) (k : Nat) :
+    maximum (size b k) = second (size b k) + size b k / 3 := by
+  induction k with
+  | zero => rcases hb with rfl|rfl <;> rfl
+  | succ k ih =>
+    rw [show size b (k+1) = size b k + 3 by unfold size; omega]
+    unfold maximum second at *
+    simp only [Nat.add_mul,Nat.mul_add,Nat.mul_comm (size b k) 3] at *
+    omega
+
+theorem result_of_checks (loops : Loops) (bases : Bases) : Claim := by
+  intro b k hb hk
+  dsimp only
+  refine ⟨?_,?_,?_,?_⟩
+  · rw [←List.map_append]
+    exact unique_keys hb k hk
+  · intro x hx
+    obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hx
+    have h : i ∈ ids b := List.mem_append_left _ hi
+    have hi' : i < 3 := by simp [winners] at hi; omega
+    exact ⟨length_pattern hb h k, by rw [attain hb k i h,val,bonus,ite_eq_left hi',max_formula hb]⟩
+  · intro x hx
+    obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hx
+    have h : i ∈ ids b := List.mem_append_right _ hi
+    have hi' : ¬ i < 3 := by
+      rcases hb with rfl|rfl <;> simp [seconds] at hi <;> omega
+    exact ⟨length_pattern hb h k,by rw [attain hb k i h,val,bonus,ite_eq_right hi',Nat.add_zero]⟩
+  · intro x hx ha hc
+    apply Nat.lt_of_not_ge
+    intro H
+    obtain ⟨i,hi,rfl,_⟩ := classify loops bases hb k hk x hx H
+    rcases List.mem_append.mp hi with h|h
+    · exact ha (List.mem_map.mpr ⟨_,h,rfl⟩)
+    · exact hc (List.mem_map.mpr ⟨_,h,rfl⟩)
+
+-- Read both orientations of each of the three sides.
+theorem rot_diff (a b c : Bool) (w : Word) (k : Nat) :
+    diff (repeat3 [a,b,c] k (a::w)) =
+      repeat3 [a ^^ b,b ^^ c,c ^^ a] k (diff (a::w)) := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    have eq : ∃ v, repeat3 [a,b,c] k (a::w) = a::v := by
+      cases k <;> exact ⟨_,rfl⟩
+    obtain ⟨v,hv⟩ := eq
+    rw [repeat3,repeat3,←ih,hv]
+    rfl
+
+theorem ends (a b c : Bool) (w : Word) (k : Nat) :
+    (repeat3 [a,b,c] k (a::w)).headD false = a ∧
+    (repeat3 [a,b,c] k (a::w)).getLastD false = (a::w).getLastD false := by
+  induction k with
+  | zero => exact ⟨rfl,rfl⟩
+  | succ k ih =>
+    refine ⟨rfl,?_⟩
+    have eq : ∃ v, repeat3 [a,b,c] k (a::w) = a::v := by
+      cases k <;> exact ⟨_,rfl⟩
+    obtain ⟨v,hv⟩ := eq
+    rw [repeat3,hv,←ih.2,hv]
+    rfl
+
+def phaseA (k : Nat) := repeat3 [true,false,true] k [true]
+def phaseB (k : Nat) := repeat3 [true,true,false] k [true,true,false]
+def phaseC (k : Nat) := repeat3 [false,true,true] k [false,true]
+
+theorem dA (k : Nat) : diff (phaseA (k+1)) = phaseB k := by
+  rw [phaseA,rot_diff,repeat3]
+  -- Move one full period to the end.
+  induction k with
+  | zero => rfl
+  | succ k ih => exact congrArg (fun x => true::true::false::x) ih
+
+theorem dB (k : Nat) : diff (phaseB k) = phaseC k := by rw [phaseB,rot_diff]; rfl
+theorem dC (k : Nat) : diff (phaseC k) = phaseA k := by rw [phaseC,rot_diff]; rfl
+
+theorem sideA (k : Nat) :
+    side false (3*k+1) (phaseA k) = repeat3 [true,true,false] k [true] ∧
+    side true (3*k+1) (phaseA k) = repeat3 [true,false,true] k [true] := by
+  induction k with
+  | zero => exact ⟨rfl,rfl⟩
+  | succ k ih =>
+    rw [show 3*(k+1)+1 = 3*k+1+3 by omega]
+    have hb := ends true true false [true,false] k
+    have hc := ends false true true [true] k
+    have ha := ends true false true [] (k+1)
+    constructor
+    · rw [side,dA,side,dB,side,dC,ih.1]
+      unfold phaseA phaseB phaseC
+      rw [hb.1,hc.1,ha.1]
+      rfl
+    rw [side,dA,side,dB,side,dC,ih.2]
+    unfold phaseA phaseB phaseC
+    rw [hb.2,hc.2,ha.2]
+    rfl
+
+theorem period_end (v w : Word) (k : Nat) :
+    repeat3 v k (v ++ w) = repeat3 v (k+1) w := by
+  induction k with
+  | zero => rfl
+  | succ k ih => exact congrArg (v ++ ·) ih
+
+theorem backwards (a b : Bool) (v : Word) (k : Nat) :
+    (a :: repeat3 v k [b]).reverse = b :: repeat3 v.reverse k [a] := by
+  have aux (w : Word) : (repeat3 v k [b]).reverse ++ w = b :: repeat3 v.reverse k w := by
+    induction k generalizing w with
+    | zero => rfl
+    | succ k ih =>
+      rw [repeat3,List.reverse_append,List.append_assoc,ih,period_end]
+  rw [List.reverse_cons,aux]
+
+theorem six (k : Nat) : readings (3*(k+1)+2) (seed (k+1)) =
+    (seconds 5).map (pattern 5 k) := by
+  have left : side false (3*(k+1)+2) (seed (k+1)) =
+      true :: repeat3 [true,true,false] (k+1) [true] := by
+    rw [side,seed,rot_diff]
+    exact congrArg (true :: ·) (sideA (k+1)).1
+  have right : side true (3*(k+1)+2) (seed (k+1)) =
+      false :: repeat3 [true,false,true] (k+1) [true] := by
+    rw [side,seed,rot_diff,(ends true false false [false] (k+1)).2]
+    exact congrArg (false :: ·) (sideA (k+1)).2
+  have top : seed (k+1) = true :: repeat3 [false,false,true] (k+1) [false] := by
+    have aux (l : Nat) : seed l = true :: repeat3 [false,false,true] l [false] := by
+      induction l with
+      | zero => rfl
+      | succ l ih => exact congrArg (fun v => true::false::false::v) ih
+    exact aux _
+  dsimp only [readings]
+  rw [left,right,top,backwards,backwards,backwards,←period_end,←period_end,←period_end,
+    ←period_end,←period_end,←period_end]
+  rfl
+
+theorem newYear_of (hc : Claim) : NewYear := by
+  have eq : readings 2027 (seed 675) = (seconds 5).map (pattern 5 674) := six 674
+  unfold NewYear
+  rw [eq]
+  exact ⟨rfl,rfl,hc 5 674 (Or.inl rfl) (by decide)⟩
+
+-- Check one input pattern per declaration to bound kernel memory.
+section
+set_option Elab.async false
+set_option maxRecDepth 4096
+set_option maxHeartbeats 8000000
+
+private theorem check5_0 : loopCheck 5 0 = true := by decide +kernel
+private theorem check5_1 : loopCheck 5 1 = true := by decide +kernel
+private theorem check5_2 : loopCheck 5 2 = true := by decide +kernel
+private theorem check5_4 : loopCheck 5 4 = true := by decide +kernel
+private theorem check5_5 : loopCheck 5 5 = true := by decide +kernel
+private theorem check5_6 : loopCheck 5 6 = true := by decide +kernel
+private theorem check5_8 : loopCheck 5 8 = true := by decide +kernel
+private theorem check5_9 : loopCheck 5 9 = true := by decide +kernel
+private theorem check5_10 : loopCheck 5 10 = true := by decide +kernel
+private theorem base5_0 : baseCheck 5 0 = true := by decide +kernel
+private theorem base5_1 : baseCheck 5 1 = true := by decide +kernel
+private theorem checks5 : (ids 5).all (loopCheck 5) = true := by
+  simp only [ids,winners,seconds,show (5 == 5) = true from rfl, ↓reduceIte, List.cons_append,List.nil_append,
+    List.all_cons,List.all_nil,check5_0, check5_1, check5_2, check5_4, check5_5, check5_6, check5_8, check5_9, check5_10,Bool.and_self]
+private theorem check6_0 : loopCheck 6 0 = true := by decide +kernel
+private theorem check6_1 : loopCheck 6 1 = true := by decide +kernel
+private theorem check6_2 : loopCheck 6 2 = true := by decide +kernel
+private theorem check6_3 : loopCheck 6 3 = true := by decide +kernel
+private theorem check6_4 : loopCheck 6 4 = true := by decide +kernel
+private theorem check6_5 : loopCheck 6 5 = true := by decide +kernel
+private theorem check6_6 : loopCheck 6 6 = true := by decide +kernel
+private theorem check6_7 : loopCheck 6 7 = true := by decide +kernel
+private theorem check6_8 : loopCheck 6 8 = true := by decide +kernel
+private theorem check6_9 : loopCheck 6 9 = true := by decide +kernel
+private theorem check6_10 : loopCheck 6 10 = true := by decide +kernel
+private theorem check6_11 : loopCheck 6 11 = true := by decide +kernel
+private theorem base6_0 : baseCheck 6 0 = true := by decide +kernel
+private theorem base6_1 : baseCheck 6 1 = true := by decide +kernel
+private theorem checks6 : (ids 6).all (loopCheck 6) = true := by
+  simp only [ids,winners,seconds,show (6 == 5) = false from rfl, Bool.false_eq_true, ↓reduceIte, List.cons_append,List.nil_append,
+    List.all_cons,List.all_nil,check6_0, check6_1, check6_2, check6_3, check6_4, check6_5, check6_6, check6_7, check6_8, check6_9, check6_10, check6_11,Bool.and_self]
+
+private theorem loops : Loops := by
+  intro b i hb hi
+  rcases hb with rfl|rfl
+  · exact everyNat checks5 hi
+  · exact everyNat checks6 hi
+
+private theorem bases : Bases := by
+  intro b k hb hk
+  have hk' : k = 0 ∨ k = 1 := by omega
+  rcases hb with rfl|rfl <;> rcases hk' with rfl|rfl
+  · exact base5_0
+  · exact base5_1
+  · exact base6_0
+  · exact base6_1
+end
+
+theorem result : Claim := result_of_checks loops bases
+theorem newYear : NewYear := newYear_of result
+
+#print axioms result
+#print axioms six
+#print axioms newYear
 end Steinhaus
