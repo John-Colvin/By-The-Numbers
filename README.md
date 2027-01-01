@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [48](#sha256-48) | [A polynomial density bound for three-term progressions with binary steps in the ternary cube](Results/48-BinarySteps.lean) | Due 2027-01-01 12:41:05 |
+| [48](#sha256-48) | [A polynomial density bound for three-term progressions with binary steps in the ternary cube](Results/48-BinarySteps.lean) | Available |
 | [47](#sha256-47) | [The second-largest weight of a binary Steinhaus triangle](Results/47-Steinhaus.lean) | Available |
 | [46](#sha256-46) | [Exact mixing time, rank and characteristic polynomial of the joint Syracuse transition](Results/46-SyracuseTransition.lean) | Available |
 | [45](#sha256-45) | [First return times through 120 for reversible Rule 115](Results/45-RulePeriods.lean) | Available |
