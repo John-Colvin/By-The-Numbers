@@ -10,7 +10,7 @@ These are purely lean formalisations of the results. I don't have the time to de
 
 | No. | Result | Proof (UTC) |
 |---:|---|---|
-| [49](#sha256-49) | [Firefly synchronisation on rectangular grids and the exact worst case for nine fireflies](Results/49-Fireflies.lean) | Due 2027-01-02 15:08:55 |
+| [49](#sha256-49) | [Firefly synchronisation on rectangular grids and the exact worst case for nine fireflies](Results/49-Fireflies.lean) | Available |
 | [48](#sha256-48) | [A polynomial density bound for three-term progressions with binary steps in the ternary cube](Results/48-BinarySteps.lean) | Available |
 | [47](#sha256-47) | [The second-largest weight of a binary Steinhaus triangle](Results/47-Steinhaus.lean) | Available |
 | [46](#sha256-46) | [Exact mixing time, rank and characteristic polynomial of the joint Syracuse transition](Results/46-SyracuseTransition.lean) | Available |
